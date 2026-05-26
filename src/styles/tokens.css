@@ -1,0 +1,66 @@
+@theme {
+  /* ── Brand colors ── */
+  --color-brand-orange: #C2440F;
+  --color-brand-orange-light: #E05A1F;
+  --color-brand-orange-muted: #7A2A0A;
+  --color-brand-red: #8B1A1A;
+  --color-brand-red-light: #B22222;
+  --color-brand-black: #0A0A0A;
+  --color-brand-white: #F5F5F5;
+
+  /* ── Surface layers (dark backgrounds) ── */
+  --color-surface: #111111;
+  --color-surface-elevated: #1A1A1A;
+  --color-surface-card: #161616;
+  --color-surface-overlay: #0A0A0AE6; /* 90% black */
+
+  /* ── Text hierarchy ── */
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #A3A3A3;
+  --color-text-muted: #525252;
+  --color-text-accent: #C2440F;
+
+  /* ── Borders ── */
+  --color-border-subtle: #1F1F1F;
+  --color-border-default: #2A2A2A;
+  --color-border-strong: #404040;
+
+  /* ── Typography ── */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* ── Font sizes (fluid scale) ── */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  /* ── Spacing ── */
+  --spacing-section: 6rem;       /* vertical padding between sections */
+  --spacing-container: 1.5rem;   /* horizontal edge padding on mobile */
+  --spacing-container-lg: 5rem;  /* horizontal edge padding on desktop */
+
+  /* ── Transitions ── */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1); /* expo out — premium feel */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+
+   --animate-ticker: ticker 30s linear infinite;
+
+}
+
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@layer base {
+  [id] {
+    scroll-margin-top: 80px;
+  }
+}
