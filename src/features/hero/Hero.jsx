@@ -182,16 +182,18 @@ export default function Hero() {
             className="w-full h-full object-cover object-top"
             fetchpriority={activeIndex === 0 ? 'high' : 'auto'}
           />
+          {/* Directional gradient — heavy left, fades right */}
           <div className="absolute inset-0 bg-gradient-to-r
                           from-brand-black via-brand-black/80
                           to-brand-black/10" />
+          {/* Bottom fade */}
           <div className="absolute inset-0 bg-gradient-to-t
                           from-brand-black via-transparent
                           to-brand-black/50" />
         </m.div>
       </AnimatePresence>
 
-      {/* ── Grain texture ── */}
+      {/* ── Grain texture overlay ── */}
       <div
         className="absolute inset-0 z-[1] opacity-[0.035]
                    pointer-events-none"
@@ -227,7 +229,7 @@ export default function Hero() {
         </AnimatePresence>
       </div>
 
-      {/* ── Left geometric accent ── */}
+      {/* ── Left geometric accent line ── */}
       <div className="absolute left-10 top-0 bottom-0 z-[2]
                       flex items-center pointer-events-none">
         <div className="w-px h-32 bg-gradient-to-b
@@ -253,7 +255,7 @@ export default function Hero() {
         </AnimatePresence>
       </div>
 
-      {/* ── Main content — vertically centered with offset for navbar ── */}
+      {/* ── Main content ── */}
       <div className="relative z-10 h-full flex items-center
                       pt-20 pb-40">
         <div className="w-full max-w-7xl mx-auto px-6 lg:px-20">
@@ -329,6 +331,7 @@ export default function Hero() {
                 variants={fadeItem}
                 className="flex items-center gap-6"
               >
+                {/* Primary — outlined with fill reveal */}
                 <button
                   onClick={() => {
                     const target = document.querySelector(slide.ctaHref)
@@ -364,6 +367,7 @@ export default function Hero() {
                   />
                 </button>
 
+                {/* Secondary */}
                 <button
                   onClick={handleScrollDown}
                   className="flex items-center gap-2 text-[11px]
@@ -385,7 +389,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── Vertical text — right edge ── */}
+      {/* ── Vertical text — right edge, desktop only ── */}
       <div className="absolute right-6 top-1/2 -translate-y-1/2
                       z-10 hidden lg:flex flex-col items-center gap-3">
         <div className="w-px h-12 bg-border-strong" />
@@ -399,31 +403,33 @@ export default function Hero() {
         <div className="w-px h-12 bg-border-strong" />
       </div>
 
-      {/* ── Prev / Next arrows ── */}
+      {/* ── Prev / Next arrows — desktop only, very transparent ── */}
       <button
         onClick={goPrev}
-        className="absolute left-4 lg:left-14 top-1/2 -translate-y-1/2
-                   z-20 w-9 h-9 flex items-center justify-center
-                   border border-border-default bg-brand-black/30
-                   backdrop-blur-sm text-text-secondary
-                   hover:border-brand-orange hover:text-brand-orange
-                   transition-all duration-150"
+        className="hidden lg:flex absolute left-4 lg:left-8
+                   top-1/2 -translate-y-1/2 z-20
+                   w-9 h-9 items-center justify-center
+                   border border-white/10 bg-transparent
+                   text-white/20 hover:border-brand-orange/60
+                   hover:text-brand-orange
+                   transition-all duration-200"
         aria-label="Previous slide"
       >
-        <ArrowLeft size={16} strokeWidth={1.5} />
+        <ArrowLeft size={16} strokeWidth={1} />
       </button>
 
       <button
         onClick={goNext}
-        className="absolute right-4 lg:right-14 top-1/2 -translate-y-1/2
-                   z-20 w-9 h-9 flex items-center justify-center
-                   border border-border-default bg-brand-black/30
-                   backdrop-blur-sm text-text-secondary
-                   hover:border-brand-orange hover:text-brand-orange
-                   transition-all duration-150"
+        className="hidden lg:flex absolute right-4 lg:right-8
+                   top-1/2 -translate-y-1/2 z-20
+                   w-9 h-9 items-center justify-center
+                   border border-white/10 bg-transparent
+                   text-white/20 hover:border-brand-orange/60
+                   hover:text-brand-orange
+                   transition-all duration-200"
         aria-label="Next slide"
       >
-        <ArrowRight size={16} strokeWidth={1.5} />
+        <ArrowRight size={16} strokeWidth={1} />
       </button>
 
       {/* ── Bottom bar ── */}
@@ -456,10 +462,11 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Counter + dots + scroll */}
+          {/* Counter + dots + mobile arrows + scroll */}
           <div className="flex items-center justify-between">
 
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-4">
+
               {/* Slide counter */}
               <div className="flex items-center gap-2">
                 <span className="font-display text-brand-white
@@ -491,12 +498,40 @@ export default function Hero() {
                   />
                 ))}
               </div>
+
+              {/* Mobile prev/next — only on small screens */}
+              <div className="flex items-center gap-2 lg:hidden">
+                <button
+                  onClick={goPrev}
+                  className="w-8 h-8 flex items-center justify-center
+                             border border-white/10 text-white/30
+                             hover:border-brand-orange/50
+                             hover:text-brand-orange
+                             transition-all duration-200"
+                  aria-label="Previous slide"
+                >
+                  <ArrowLeft size={14} strokeWidth={1} />
+                </button>
+                <button
+                  onClick={goNext}
+                  className="w-8 h-8 flex items-center justify-center
+                             border border-white/10 text-white/30
+                             hover:border-brand-orange/50
+                             hover:text-brand-orange
+                             transition-all duration-200"
+                  aria-label="Next slide"
+                >
+                  <ArrowRight size={14} strokeWidth={1} />
+                </button>
+              </div>
+
             </div>
 
             {/* Scroll down */}
             <button
               onClick={handleScrollDown}
-              className="hidden sm:flex flex-col items-center gap-1.5 group"
+              className="hidden sm:flex flex-col items-center
+                         gap-1.5 group"
             >
               <span className="text-[9px] tracking-[0.3em] uppercase
                                text-text-muted group-hover:text-brand-white
